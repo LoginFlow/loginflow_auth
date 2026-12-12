@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/loginflow_auth.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('without install the UI says it is not configured', (

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/passkeys_panel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tablets and desktops: the manager sits in a centered card of bounded
 /// width, like the sign-in flow.

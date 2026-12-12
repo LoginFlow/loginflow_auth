@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/integrations/device/device.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_locale_service.dart';
 import 'package:loginflow_auth/src/sign_in/ui/desktop/passkeys_screen_desktop.dart';
 import 'package:loginflow_auth/src/sign_in/ui/mobile/passkeys_screen_mobile.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_notifier/reactive_notifier.dart';
 
 /// The ready-to-use passkey manager of the signed-in user: lists their

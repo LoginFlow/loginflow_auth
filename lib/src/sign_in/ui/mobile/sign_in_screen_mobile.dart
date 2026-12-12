@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_panel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Phones: the flow fills the screen and scrolls above the keyboard.
 class SignInScreenMobile extends StatelessWidget {

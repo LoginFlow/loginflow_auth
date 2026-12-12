@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:logger_rs/logger_rs.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// "Al continuar, aceptas los Términos y la Política de privacidad", with

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_state.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_state.dart';
@@ -12,6 +11,7 @@ import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_feedback_banner.dar
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_step_view.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/passkeys_viewmodel.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/sign_in_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_notifier/reactive_notifier.dart';
 
 /// "Confirm it's you": the server asked for a recent sign-in before adding

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/core/protocol/passkeys/passkey_credential.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/ui/presentation/passkeys_presentation.dart';
@@ -8,6 +7,7 @@ import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dar
 import 'package:loginflow_auth/src/sign_in/ui/widget/passkey_delete_dialog.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/passkey_rename_dialog.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/passkeys_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One enrolled passkey: its name, when it was added and last used, and
 /// the rename and delete actions (delete behind a confirmation).

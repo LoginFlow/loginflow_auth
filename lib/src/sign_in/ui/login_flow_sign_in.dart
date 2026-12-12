@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:loginflow_auth/src/core/session/login_flow_session.dart';
 import 'package:loginflow_auth/src/integrations/device/device.dart';
@@ -6,6 +5,7 @@ import 'package:loginflow_auth/src/sign_in/model/sign_in_phase.dart';
 import 'package:loginflow_auth/src/sign_in/service/sign_in_service.dart';
 import 'package:loginflow_auth/src/sign_in/ui/desktop/sign_in_screen_desktop.dart';
 import 'package:loginflow_auth/src/sign_in/ui/mobile/sign_in_screen_mobile.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The ready-to-use sign-in flow. Install it once with
 /// `LoginFlowSignInSetup.install`, then show this widget as a route.

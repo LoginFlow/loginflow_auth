@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/core/access_code/access_code_format.dart';
 import 'package:loginflow_auth/src/core/sso/sso_candidate.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings.dart';
@@ -8,6 +7,7 @@ import 'package:loginflow_auth/src/sign_in/model/sign_in_copy.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_feedback.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_phase.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Label and icon of each method's button.
 extension AuthMethodPresentation on AuthMethod {

@@ -14,10 +14,10 @@
 // Counterfactual: a wrong passkey (fed through a `FakePasskeyAuthenticator`
 // configured with an unknown credential id) must NOT call `onSignedIn`.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/loginflow_auth.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/fake_login_flow_server.dart';
 import '../support/fake_passkey_authenticator.dart';

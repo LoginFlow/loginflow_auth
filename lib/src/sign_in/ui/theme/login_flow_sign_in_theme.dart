@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design tokens of the sign-in UI. Colors and typography come from the
 /// app's `ColorScheme` and `TextTheme`; this extension holds the rest. Add

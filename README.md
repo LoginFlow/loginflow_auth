@@ -105,6 +105,14 @@ dependencies:
       path: packages/loginflow_auth_facebook
 ```
 
+Requires Flutter `>=3.50.0` (Dart `^3.14.0`). The sign-in UI is built on
+`package:material_ui`, not on the deprecated `package:flutter/material.dart`.
+Its `Theme`, `ThemeData`, `ThemeExtension` and `MaterialLocalizations` are
+separate types from the SDK ones, so the host app must import
+`package:material_ui/material_ui.dart` too (`MaterialApp`, `ThemeData`,
+`GlobalMaterialLocalizations.delegates`). Otherwise the sign-in UI does not
+see the app's theme or its Material localizations.
+
 ## Platform support
 
 | | Android | iOS | macOS | Web | Linux |

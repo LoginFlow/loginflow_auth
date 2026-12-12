@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/core/protocol/passkeys/passkey_credential.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_state.dart';
@@ -8,6 +7,7 @@ import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/passkey_tile.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/passkeys_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The user's passkeys, one tile each, and "Add a passkey".
 class PasskeyListStep extends StatelessWidget {
