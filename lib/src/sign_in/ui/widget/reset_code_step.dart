@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_phase.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_state.dart';
@@ -9,6 +8,7 @@ import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dar
 import 'package:loginflow_auth/src/sign_in/ui/widget/code_field.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_buttons.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/sign_in_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The emailed code of an in-app password reset, with a resend cooldown.
 /// "Back" leaves the reset.

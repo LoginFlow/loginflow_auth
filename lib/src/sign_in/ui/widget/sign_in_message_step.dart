@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_buttons.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A centered message with an optional action: lockout, browser wait,
 /// unavailable options, nothing to show.

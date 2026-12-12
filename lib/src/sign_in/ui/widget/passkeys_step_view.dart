@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_phase.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_state.dart';
@@ -8,6 +7,7 @@ import 'package:loginflow_auth/src/sign_in/ui/widget/passkey_list_step.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/passkeys_reauthentication_step.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_message_step.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/passkeys_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the step for the current manager phase. Routing only.
 class PasskeysStepView extends StatelessWidget {

@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_legal_footer.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   final policyUri = Uri.parse('https://acme.example/privacy');

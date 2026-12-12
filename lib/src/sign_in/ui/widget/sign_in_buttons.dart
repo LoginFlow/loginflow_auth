@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The primary action of a step, full width and at least 48 dp tall.
 class SignInPrimaryButton extends StatelessWidget {

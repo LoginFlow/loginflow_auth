@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_state.dart';
 import 'package:loginflow_auth/src/sign_in/service/passkeys_service.dart';
@@ -7,6 +6,7 @@ import 'package:loginflow_auth/src/sign_in/ui/widget/passkeys_feedback_banner.da
 import 'package:loginflow_auth/src/sign_in/ui/widget/passkeys_step_view.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_progress_bar.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/passkeys_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_notifier/reactive_notifier.dart';
 
 /// The manager content shared by every screen class: loading bar,

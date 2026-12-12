@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/loginflow_auth.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'fake_browser.dart';
 import 'fake_google_source.dart';

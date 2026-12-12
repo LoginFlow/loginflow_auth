@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A one-time code field (email OTP, TOTP, recovery code) with the
 /// `oneTimeCode` autofill hint so the platform can offer the received code.

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/core/protocol/passkeys/passkey_credential.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings.dart';
 import 'package:loginflow_auth/src/sign_in/model/field_error.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_feedback.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Text of the passkey manager's banner; `null` hides it.
 extension PasskeysFeedbackPresentation on PasskeysFeedback {

@@ -2,11 +2,10 @@
 // field shapes what is typed (`AccessCodeInputFormatter`) and signs in;
 // the passkey manager deletes a passkey only behind its confirmation.
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/loginflow_auth.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/fake_login_flow_server.dart';
 import '../support/fake_passkey_authenticator.dart';

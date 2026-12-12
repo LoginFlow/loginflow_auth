@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_copy.dart';
 import 'package:loginflow_auth/src/sign_in/ui/presentation/sign_in_presentation.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Logo, title and subtitle.
 class SignInHeader extends StatelessWidget {

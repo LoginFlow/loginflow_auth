@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_locale_service.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_state.dart';
 import 'package:loginflow_auth/src/sign_in/service/sign_in_service.dart';
@@ -9,6 +8,7 @@ import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_legal_footer.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_progress_bar.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/sign_in_step_view.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/sign_in_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_notifier/reactive_notifier.dart';
 
 /// The flow content shared by every screen class: loading bar, header,

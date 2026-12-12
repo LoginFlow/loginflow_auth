@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_phase.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_state.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'golden_test_harness.dart';
 import 'golden_variants.dart';

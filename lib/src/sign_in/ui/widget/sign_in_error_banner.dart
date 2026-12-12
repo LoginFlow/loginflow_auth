@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A message on the error container colors, announced to screen readers
 /// when it appears. Shared by the sign-in flow and the passkey manager.

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/ui/theme/login_flow_sign_in_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Thin linear loading bar; keeps its height when idle so nothing jumps.
 class SignInProgressBar extends StatelessWidget {

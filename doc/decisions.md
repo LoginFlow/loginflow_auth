@@ -365,3 +365,21 @@ server refuses after the ceremony (`webauthn_assertion` with a
 challenge is single-use, so running the ceremony again on that step could
 never succeed, and an app with a fallback (an access code) needs a
 terminal, typed answer to switch to it.
+
+**D29 — Material comes from `package:material_ui` (Flutter 3.50).**
+Flutter deprecates `package:flutter/material.dart` and
+`flutter_localizations`' `GlobalMaterialLocalizations` in favor of
+`package:material_ui`, which is a separate implementation. Its `Theme`,
+`ThemeData`, `ThemeExtension` and `MaterialLocalizations` are different
+types from the SDK ones. Every `lib/` and `test/` import moved to
+`material_ui` (`dart fix`), and `material_ui` is a direct dependency.
+With it declared, `flutter gen-l10n` imports `GlobalMaterialLocalizations`
+from `material_ui`, so `flutter_localizations` is no longer a direct
+dependency (this supersedes the dependency note in D22). Host apps must
+migrate to `material_ui` too, or the sign-in UI no longer sees their theme
+and Material localizations. That is why 0.28.0 is a breaking release.
+`material_ui` also changed the Material 3 default dialog barrier to
+`ColorScheme.scrim` at 32% opacity (from `Colors.black54`). The passkey
+rename and delete dialogs keep that default instead of pinning a color,
+so a host `DialogTheme` still wins. `qr` stays on 3: `barcode` 2.2.9
+(the latest, used by `pdf`) still requires `qr ^3.0.0`.

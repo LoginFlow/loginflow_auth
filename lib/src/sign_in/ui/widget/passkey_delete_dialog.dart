@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/ui/sign_in_keys.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Confirms deleting the passkey called [name]; pops `true` to delete.
 class PasskeyDeleteDialog extends StatelessWidget {

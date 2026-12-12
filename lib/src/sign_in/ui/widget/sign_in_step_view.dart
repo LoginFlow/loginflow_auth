@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:loginflow_auth/src/sign_in/l10n/login_flow_strings_context.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_phase.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_state.dart';
@@ -20,6 +19,7 @@ import 'package:loginflow_auth/src/sign_in/ui/widget/sso_confirm_step.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/temporary_access_pass_step.dart';
 import 'package:loginflow_auth/src/sign_in/ui/widget/totp_step.dart';
 import 'package:loginflow_auth/src/sign_in/viewmodel/sign_in_viewmodel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the step for the current phase. Routing only.
 class SignInStepView extends StatelessWidget {

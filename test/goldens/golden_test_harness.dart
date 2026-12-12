@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loginflow_auth/loginflow_auth.dart';
 import 'package:loginflow_auth/src/sign_in/model/passkeys_state.dart';
 import 'package:loginflow_auth/src/sign_in/model/sign_in_state.dart';
 import 'package:loginflow_auth/src/sign_in/service/passkeys_service.dart';
 import 'package:loginflow_auth/src/sign_in/service/sign_in_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The two window sizes every golden renders at, picked so
 /// `DeviceType.fromSize` (shortest side) lands on `mobile` and `desktop`
