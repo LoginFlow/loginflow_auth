@@ -13,14 +13,16 @@ import 'package:result_controller/result_controller.dart';
 /// waiting for the signed-in person, and their decision. Same `/v1/user`
 /// scope, session token and envelope as the passkey account API.
 ///
-/// Fixed account-API paths resolved from [issuer], not from discovery.
+/// Fixed account-API paths resolved from [server], not from discovery.
 class DevicePushClient {
-  const DevicePushClient({required this.transport, required this.issuer});
+  const DevicePushClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
 
-  Uri get _scope => issuer.replace(path: '${issuer.path}/v1/user/device-push');
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
+
+  Uri get _scope => server.replace(path: '${server.path}/v1/user/device-push');
 
   Uri _route(String route) => _scope.replace(path: '${_scope.path}/$route');
 

@@ -121,6 +121,20 @@ class DiscoveryDocument {
   /// (`doc/server-contract.md` §17).
   final Uri? organizationsEndpoint;
 
+  /// The endpoints the library itself requests, present in this document. The
+  /// browser pages ([authorizationEndpoint], [endSessionEndpoint]) are not
+  /// requests of the app.
+  Iterable<Uri> get calledEndpoints => <Uri?>[
+    tokenEndpoint,
+    jwksUri,
+    authorizationChallengeEndpoint,
+    revocationEndpoint,
+    loginOptionsEndpoint,
+    deviceLogoutEndpoint,
+    globalLogoutEndpoint,
+    organizationsEndpoint,
+  ].nonNulls;
+
   /// Whether the server accepts PKCE `S256`; the library refuses a document without it.
   bool get supportsS256 => codeChallengeMethods.contains('S256');
 

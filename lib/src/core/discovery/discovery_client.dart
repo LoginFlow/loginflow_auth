@@ -9,7 +9,9 @@ import 'package:result_controller/result_controller.dart';
 /// Fetches and caches the issuer's discovery document.
 class DiscoveryClient {
   DiscoveryClient({
-    required this.issuer,
+    required this.server,
+    required this.expectedIssuer,
+    required this.isProductApi,
     required this.transport,
     required this.clock,
   });
@@ -17,17 +19,31 @@ class DiscoveryClient {
   /// Cache lifetime when the response carries no `Cache-Control: max-age`.
   static const Duration defaultLifetime = Duration(hours: 1);
 
-  final Uri issuer;
+  /// Where the document is asked for: `LoginFlowConfig.server`.
+  final Uri server;
+
+  /// The issuer the document must state; `null` accepts the one it states,
+  /// trusting [server] over TLS as it is trusted for everything else.
+  final Uri? expectedIssuer;
+
+  /// Whether [server] is a product's API: then every endpoint the library
+  /// calls must be there too, so no request ever leaves for LoginFlow.
+  final bool isProductApi;
   final LoginFlowTransport transport;
   final LoginFlowClock clock;
 
   DiscoveryDocument? _cached;
   DateTime? _expiresAt;
+  String? _statedIssuer;
 
-  /// `{issuer}/.well-known/openid-configuration`: any trailing `/` of the
-  /// issuer is removed before appending (OpenID Connect Discovery §4).
+  /// The `iss` of the tokens: the issuer of the last document, or
+  /// [expectedIssuer] before the first one.
+  String? get issuerText => _statedIssuer ?? expectedIssuer?.toString();
+
+  /// `{server}/.well-known/openid-configuration`: any trailing `/` of the
+  /// server is removed before appending (OpenID Connect Discovery §4).
   Uri get configurationUri {
-    final base = issuer.toString();
+    final base = server.toString();
     final trimmed = base.endsWith('/')
         ? base.substring(0, base.length - 1)
         : base;
@@ -42,7 +58,7 @@ class DiscoveryClient {
         clock.now().isBefore(expiresAt)) {
       return Ok(cached);
     }
-    if (!issuer.isValidIssuer || !configurationUri.isSecureOrLoopback) {
+    if (!server.isValidIssuer || !configurationUri.isSecureOrLoopback) {
       return Err(
         const DiscoveryInvalid(
           description: 'the issuer must be https without query or fragment',
@@ -59,6 +75,7 @@ class DiscoveryClient {
           final document = DiscoveryDocument.fromJson(json);
           return _verified(document).map((document) {
             _cached = document;
+            _statedIssuer = document.issuer;
             _expiresAt = clock.now().add(reply.maxAge ?? defaultLifetime);
             return document;
           });
@@ -72,11 +89,22 @@ class DiscoveryClient {
   Result<DiscoveryDocument, LoginFlowError> _verified(
     DiscoveryDocument document,
   ) {
-    if (document.issuer != issuer.toString()) {
-      Log.w('Discovery issuer ${document.issuer} differs from $issuer.');
+    final expected = expectedIssuer?.toString();
+    if (expected != null && document.issuer != expected) {
+      Log.w('Discovery issuer ${document.issuer} differs from $expected.');
       return Err(
         const DiscoveryInvalid(
           description: 'issuer does not match the configured issuer',
+        ),
+      );
+    }
+    if (isProductApi &&
+        !document.calledEndpoints.every(
+          (endpoint) => endpoint.origin == server.origin,
+        )) {
+      return Err(
+        const DiscoveryInvalid(
+          description: 'an endpoint is outside the product API',
         ),
       );
     }

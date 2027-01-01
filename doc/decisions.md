@@ -365,3 +365,18 @@ server refuses after the ceremony (`webauthn_assertion` with a
 challenge is single-use, so running the ceremony again on that step could
 never succeed, and an app with a fallback (an access code) needs a
 terminal, typed answer to switch to it.
+
+**D30 — A product's app talks to its product's API only
+(`LoginFlowConfig.throughApi`).** Owner's decision, 2027-01-01: systems use
+LoginFlow from their API, and whoever watches an app's traffic sees the
+product's address. The library sends everything to that address: discovery,
+the endpoints it lists and the fixed account paths. A document that leaves one
+of those endpoints elsewhere is refused. It is not an open question of trust:
+the app already trusts its API for all its data, over TLS, and LoginFlow keeps
+verifying passkeys, proofs, codes and tokens. What the API sees in transit is
+the product's duty (`docs/15-sign-in-gateway.md` of `loginflow_sdk`).
+The issuer is still compared byte for byte when it is known (D8); a new app
+takes it from its API's document, which is where its keys come from too. The
+direct configuration stays for LoginFlow's own panel and for apps that have
+not moved. The browser pages (`redirect_to_web`, Microsoft, browser logout)
+still open at LoginFlow: a product's app avoids those methods.

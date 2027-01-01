@@ -14,16 +14,18 @@ import 'package:result_controller/result_controller.dart';
 /// Every route is a `POST` whose JSON body carries the QR's secret, never
 /// a URL.
 ///
-/// Fixed account-API paths resolved from [issuer], not from discovery.
+/// Fixed account-API paths resolved from [server], not from discovery.
 class DeviceQrClient {
-  const DeviceQrClient({required this.transport, required this.issuer});
+  const DeviceQrClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
 
-  Uri _route(SignInQr qr, String route) => issuer.replace(
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
+
+  Uri _route(SignInQr qr, String route) => server.replace(
     path:
-        '${issuer.path}/v1/user/device-qr/'
+        '${server.path}/v1/user/device-qr/'
         '${Uri.encodeComponent(qr.requestId)}/$route',
   );
 

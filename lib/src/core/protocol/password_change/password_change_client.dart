@@ -9,15 +9,17 @@ import 'package:result_controller/result_controller.dart';
 /// the signed-in person sets or changes their own password. Same `/v1/user`
 /// scope and session token as the passkey and TOTP account APIs.
 ///
-/// Fixed account-API path resolved from [issuer], not from discovery.
+/// Fixed account-API path resolved from [server], not from discovery.
 class PasswordChangeClient {
-  const PasswordChangeClient({required this.transport, required this.issuer});
+  const PasswordChangeClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
+
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
 
   Uri get _uri =>
-      issuer.replace(path: '${issuer.path}/v1/user/change-password');
+      server.replace(path: '${server.path}/v1/user/change-password');
 
   /// `POST /v1/user/change-password` (`200`).
   Future<Result<void, LoginFlowError>> change({

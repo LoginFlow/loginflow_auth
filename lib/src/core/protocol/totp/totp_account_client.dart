@@ -12,14 +12,16 @@ import 'package:result_controller/result_controller.dart';
 /// and recovery codes. Same `/v1/user` scope and session token as the
 /// passkey account API.
 ///
-/// Fixed account-API paths resolved from [issuer], not from discovery.
+/// Fixed account-API paths resolved from [server], not from discovery.
 class TotpAccountClient {
-  const TotpAccountClient({required this.transport, required this.issuer});
+  const TotpAccountClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
 
-  Uri get _scope => issuer.replace(path: '${issuer.path}/v1/user/totp');
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
+
+  Uri get _scope => server.replace(path: '${server.path}/v1/user/totp');
 
   Uri _route(String route) => _scope.replace(path: '${_scope.path}/$route');
 
@@ -38,7 +40,7 @@ class TotpAccountClient {
     );
   }
 
-  /// `POST /v1/user/totp/setup`. Without [issuer] the server names the
+  /// `POST /v1/user/totp/setup`. Without [server] the server names the
   /// entry after the application, then the company.
   Future<Result<TotpEnrollment, LoginFlowError>> setup({
     required String bearerToken,

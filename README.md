@@ -118,10 +118,18 @@ dependencies:
 
 ## Quick start (API only)
 
+**A product's app never calls LoginFlow.** It calls its product's own API, which forwards
+the sign-in and account requests to LoginFlow with `SignInGateway` of `loginflow_sdk` (0.29). The
+device still holds its keys and signs every passkey and DPoP proof, and LoginFlow still verifies
+them.
+
 ```dart
 final auth = LoginFlowPlatform.createAuth(
-  config: LoginFlowConfig(
-    issuer: LoginFlowEnvironment.production.issuer,
+  config: LoginFlowConfig.throughApi(
+    api: Uri.parse('https://api.acme.example.com'),
+    // Only in an app that was already published calling LoginFlow: the issuer
+    // it had, so the stored sessions are still found. Never requested.
+    // issuer: Uri.parse(previousIssuer),
     clientId: 'acme-orders-mobile',
     scopes: const ['profile', 'email'],
     // The audience of every API this app calls (see "APIs, organizations
@@ -620,8 +628,8 @@ a name nor an email reads "Passkey account".
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final auth = LoginFlowPlatform.createAuth(
-    config: LoginFlowConfig(
-      issuer: LoginFlowEnvironment.production.issuer,
+    config: LoginFlowConfig.throughApi(
+      api: Uri.parse('https://api.acme.example.com'),
       clientId: 'acme-orders-mobile',
       redirectUri: Uri.parse('https://acme.example.com/oauth/callback'),
     ),
@@ -998,8 +1006,8 @@ authorization-code redirect) remains available.
 
 ```dart
 final auth = LoginFlowPlatform.createAuth(
-  config: LoginFlowConfig(
-    issuer: LoginFlowEnvironment.production.issuer,
+  config: LoginFlowConfig.throughApi(
+    api: Uri.parse('https://api.acme.example.com'),
     clientId: 'acme-orders-web',
     redirectUri: Uri.parse('https://app.acme.com/oauth/callback'),
     enableDpop: true, // mandatory for clients with allowed_web_origins
@@ -1405,8 +1413,8 @@ the offline message. The step is never left busy.
 ```dart
 // A kiosk or driver app whose only way in is an access code.
 final auth = LoginFlowPlatform.createAuth(
-  config: LoginFlowConfig(
-    issuer: LoginFlowEnvironment.production.issuer,
+  config: LoginFlowConfig.throughApi(
+    api: Uri.parse('https://api.acme.example.com'),
     clientId: 'routes-driver-app',
     enableDpop: true,
   ),
@@ -1593,8 +1601,8 @@ passes the text.
 
 ```dart
 final auth = LoginFlowPlatform.createAuth(
-  config: LoginFlowConfig(
-    issuer: LoginFlowEnvironment.production.issuer,
+  config: LoginFlowConfig.throughApi(
+    api: Uri.parse('https://api.acme.example.com'),
     clientId: 'acme-orders-mobile',
     // Optional: the company's passkey host — the same one your app's
     // Associated Domains (`webcredentials:`) and assetlinks.json name.

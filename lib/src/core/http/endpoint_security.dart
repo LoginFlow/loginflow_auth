@@ -11,6 +11,9 @@ extension EndpointSecurity on Uri {
   /// (OpenID Connect Discovery §3, RFC 8414 §2).
   bool get isValidIssuer => isSecureOrLoopback && !hasQuery && !hasFragment;
 
+  /// Nothing after the host: where a product's API serves the sign-in routes.
+  bool get isRootOfHost => path.isEmpty || path == '/';
+
   /// A redirect URI this client may register: no fragment or userinfo
   /// (RFC 6749 §3.1.2, RFC 9700 §2.1); `https`, loopback `http` (RFC 8252
   /// §7.3, RFC 9700 §2.6), or a reverse-domain private-use scheme
