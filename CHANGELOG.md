@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.29.0
+
+Shares `major.minor` with LoginFlow API `0.29.x`, the first one with the
+sign-in gateway.
+
+- Feature: `LoginFlowConfig.throughApi(api:, clientId:)`, the configuration of
+  a product's app. Every request goes to the product's own API, which forwards
+  it to LoginFlow (`SignInGateway` of `loginflow_sdk` 0.29): sign-in, refresh,
+  sign-out, passkeys, TOTP, password, email, profile, members and phone or QR
+  approvals. **The app never calls LoginFlow.**
+  - Nothing of the protection changes: the same passkeys, PKCE, DPoP proofs
+    (signed for the product's address) and ID token verification. `enableDpop`
+    is `true` by default here.
+  - A discovery document that leaves any endpoint the library calls outside the
+    product's API is refused (`DiscoveryInvalid`).
+  - `issuer` is optional. An app already published passes the one it had, so
+    the sessions stored on the devices are still found; nothing is requested
+    from it. A new app leaves it out.
+- `LoginFlowConfig(issuer:)` stays for LoginFlow's own panel and for apps that
+  have not moved yet.
+- Migration: once the product's API serves the gateway, replace
+  `LoginFlowConfig(issuer: x, …)` with
+  `LoginFlowConfig.throughApi(api: productApi, issuer: x, …)`. Publish the API
+  first: an app pointing at an API without the gateway cannot sign in.
+
 ## 0.28.0
 
 Flutter 3.50 release. No protocol change: it keeps working with LoginFlow

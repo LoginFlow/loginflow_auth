@@ -10,14 +10,16 @@ import 'package:result_controller/result_controller.dart';
 /// as the email change: the person's own LoginFlow token (`aud` = the
 /// issuer), DPoP-bound, no step-up.
 ///
-/// A fixed account-API path resolved from [issuer], not from discovery.
+/// A fixed account-API path resolved from [server], not from discovery.
 class OwnProfileClient {
-  const OwnProfileClient({required this.transport, required this.issuer});
+  const OwnProfileClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
 
-  Uri get _profileUri => issuer.replace(path: '${issuer.path}/v1/app/profile');
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
+
+  Uri get _profileUri => server.replace(path: '${server.path}/v1/app/profile');
 
   /// `GET /v1/app/profile` (`200`).
   Future<Result<OwnProfile, LoginFlowError>> read({

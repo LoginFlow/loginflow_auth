@@ -11,15 +11,17 @@ import 'package:result_controller/result_controller.dart';
 /// email. Every call carries the person's own LoginFlow token (`aud` = the
 /// issuer), DPoP-bound, like the members API.
 ///
-/// Fixed account-API paths resolved from [issuer], not from discovery.
+/// Fixed account-API paths resolved from [server], not from discovery.
 class EmailChangeClient {
-  const EmailChangeClient({required this.transport, required this.issuer});
+  const EmailChangeClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
+
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
 
   Uri get _startUri =>
-      issuer.replace(path: '${issuer.path}/v1/app/email-change');
+      server.replace(path: '${server.path}/v1/app/email-change');
 
   Uri get _confirmUri => _startUri.replace(path: '${_startUri.path}/confirm');
 
