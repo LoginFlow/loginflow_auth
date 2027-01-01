@@ -1,4 +1,5 @@
-/// The LoginFlow deployments an app can point at.
+/// The LoginFlow deployments, for LoginFlow's own panel. A product's app never
+/// calls them: it uses `LoginFlowConfig.throughApi`.
 enum LoginFlowEnvironment {
   /// The production issuer.
   production('https://api.loginflow.dev'),

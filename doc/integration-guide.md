@@ -77,8 +77,8 @@ password, one API):
 
 ```dart
 LoginFlowAuth createAuth() => LoginFlowPlatform.createAuth(
-  config: LoginFlowConfig(
-    issuer: Uri.parse(RfEnv.loginFlowIssuer),
+  config: LoginFlowConfig.throughApi(
+    api: Uri.parse(RfEnv.apiBaseUrl), // the product's own API
     clientId: RfEnv.loginFlowClientId,
     scopes: const ['profile', 'email', 'offline_access'],
     apis: const [RfEnv.loginFlowApi],
@@ -94,8 +94,8 @@ The RutaFácil driver app (Android, access codes only):
 
 ```dart
 LoginFlowAuth createAuth() => LoginFlowPlatform.createAuth(
-  config: LoginFlowConfig(
-    issuer: Uri.parse(RfEnv.loginFlowIssuer),
+  config: LoginFlowConfig.throughApi(
+    api: Uri.parse(RfEnv.apiBaseUrl), // the product's own API
     clientId: RfEnv.loginFlowClientId,
     apis: const [RfEnv.loginFlowApi],
     // An access-code session is bound to this phone's DPoP key; the API
@@ -106,8 +106,12 @@ LoginFlowAuth createAuth() => LoginFlowPlatform.createAuth(
 );
 ```
 
-- `issuer`: `LoginFlowEnvironment.production.issuer` /
-  `.development.issuer`, or your own deployment's issuer.
+- `api`: the public address of the product's API, without a path. It must serve
+  the sign-in gateway of `loginflow_sdk` 0.29 first. The app never calls
+  LoginFlow.
+- `issuer` (optional): only for an app already published calling LoginFlow
+  directly, the issuer it had. It names the stored session and is compared with
+  the discovery document; nothing is requested from it.
 - `apis`: the audiences of the APIs the app calls; any other is refused
   locally before a request.
 - `redirectUri`: needed only for browser steps (Microsoft, sign-up,

@@ -155,7 +155,9 @@ class LoginFlowAuth {
     );
     _transport = transport;
     _discovery = DiscoveryClient(
-      issuer: config.issuer,
+      server: config.server,
+      expectedIssuer: config.isIssuerKnown ? config.issuer : null,
+      isProductApi: config.productApi != null,
       transport: transport,
       clock: clock,
     );
@@ -180,25 +182,25 @@ class LoginFlowAuth {
     );
     _passkeyAccount = PasskeyAccountClient(
       transport: transport,
-      issuer: config.issuer,
+      server: config.server,
     );
     _totpAccount = TotpAccountClient(
       transport: transport,
-      issuer: config.issuer,
+      server: config.server,
     );
-    _devicePush = DevicePushClient(transport: transport, issuer: config.issuer);
-    _deviceQr = DeviceQrClient(transport: transport, issuer: config.issuer);
+    _devicePush = DevicePushClient(transport: transport, server: config.server);
+    _deviceQr = DeviceQrClient(transport: transport, server: config.server);
     _passwordChange = PasswordChangeClient(
       transport: transport,
-      issuer: config.issuer,
+      server: config.server,
     );
     _organizations = OrganizationsClient(transport: transport);
-    _appMembers = AppMembersClient(transport: transport, issuer: config.issuer);
+    _appMembers = AppMembersClient(transport: transport, server: config.server);
     _emailChange = EmailChangeClient(
       transport: transport,
-      issuer: config.issuer,
+      server: config.server,
     );
-    _ownProfile = OwnProfileClient(transport: transport, issuer: config.issuer);
+    _ownProfile = OwnProfileClient(transport: transport, server: config.server);
   }
 
   /// How this app identifies itself to LoginFlow.
@@ -1934,7 +1936,8 @@ class LoginFlowAuth {
   /// The `resource` that asks for LoginFlow's own token (`aud` = the
   /// issuer, no permissions), valid for every sign-in client
   /// (`doc/server-contract.md` §18).
-  String get _loginFlowResource => config.issuer.toString();
+  String get _loginFlowResource =>
+      _discovery.issuerText ?? config.issuer.toString();
 
   /// LoginFlow's own access token, asked with `resource=<issuer>` on the
   /// session's refresh family and DPoP key, and cached until shortly before
@@ -1949,6 +1952,11 @@ class LoginFlowAuth {
     final fresh = session.freshLoginFlowToken(_clock.now());
     if (fresh != null) {
       return Ok(fresh);
+    }
+    // Through a product's API the issuer may be known only by its document.
+    final discovered = await _discovery.load();
+    if (discovered case Err(:final error)) {
+      return Err(error);
     }
     return _refreshFor(_loginFlowResource);
   }

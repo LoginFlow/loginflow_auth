@@ -11,16 +11,18 @@ import 'package:result_controller/result_controller.dart';
 ///
 /// Unlike the OAuth/OIDC endpoints, these are not part of
 /// `GET /.well-known/openid-configuration` — they are fixed account-API
-/// paths, resolved from [issuer] the same way the server itself mounts them
+/// paths, resolved from [server] the same way the server itself mounts them
 /// (`CLAUDE.md` § API Documentation of `loginflow_api`), not from discovery.
 class PasskeyAccountClient {
-  const PasskeyAccountClient({required this.transport, required this.issuer});
+  const PasskeyAccountClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
+
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
 
   Uri get _collection =>
-      issuer.replace(path: '${issuer.path}/v1/user/passkeys');
+      server.replace(path: '${server.path}/v1/user/passkeys');
 
   Uri _credential(String id) =>
       _collection.replace(path: '${_collection.path}/$id');

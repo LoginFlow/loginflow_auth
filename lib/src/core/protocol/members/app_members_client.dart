@@ -15,15 +15,17 @@ import 'package:result_controller/result_controller.dart';
 /// LoginFlow token (`aud` = the issuer), DPoP-bound; the server decides every
 /// grant and revocation with its delegation rules.
 ///
-/// Fixed account-API paths resolved from [issuer], like the passkey API,
+/// Fixed account-API paths resolved from [server], like the passkey API,
 /// not from discovery.
 class AppMembersClient {
-  const AppMembersClient({required this.transport, required this.issuer});
+  const AppMembersClient({required this.transport, required this.server});
 
   final LoginFlowTransport transport;
-  final Uri issuer;
 
-  Uri get _collection => issuer.replace(path: '${issuer.path}/v1/app/members');
+  /// Where LoginFlow answers this app: `LoginFlowConfig.server`.
+  final Uri server;
+
+  Uri get _collection => server.replace(path: '${server.path}/v1/app/members');
 
   Uri _path(String suffix, [Map<String, String>? query]) => _collection.replace(
     path: '${_collection.path}$suffix',

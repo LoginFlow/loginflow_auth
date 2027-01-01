@@ -6,7 +6,9 @@ import 'package:result_controller/result_controller.dart';
 
 /// How an app identifies itself to LoginFlow.
 class LoginFlowConfig {
-  /// Creates a [LoginFlowConfig].
+  /// The configuration of an app that calls LoginFlow directly: LoginFlow's
+  /// own panel, and apps published before [LoginFlowConfig.throughApi]. A
+  /// product's app uses that one.
   const LoginFlowConfig({
     required this.issuer,
     required this.clientId,
@@ -20,14 +22,68 @@ class LoginFlowConfig {
     this.enableDpop = false,
     this.emailCodeResendCooldown = defaultEmailCodeResendCooldown,
     this.passkeyRpId,
+  }) : productApi = null,
+       isIssuerKnown = true;
+
+  /// The configuration of a product's app: every request goes to [api], the
+  /// public address of the product's own API (`https://api.acme.example`),
+  /// which forwards it to LoginFlow (`SignInGateway` of `loginflow_sdk`). The
+  /// app never calls LoginFlow. Passkeys, DPoP and the verification of ID
+  /// tokens are the same as in a direct sign-in.
+  ///
+  /// [issuer] is only for an app already published with the direct
+  /// configuration: pass the issuer it had, so the sessions stored on the
+  /// devices are still found. Nothing is ever requested from it, and a
+  /// discovery document of another issuer is refused. A new app leaves it
+  /// out: the issuer is the one [api]'s discovery document states.
+  const LoginFlowConfig.throughApi({
+    required Uri api,
+    required this.clientId,
+    Uri? issuer,
+    this.scopes = const <String>[],
+    this.apis = const <String>[],
+    this.redirectUri,
+    this.postLogoutRedirectUri,
+    this.uiLocales = const <String>[],
+    this.clockSkew = const Duration(seconds: 60),
+    this.requestTimeout = const Duration(seconds: 30),
+    this.enableDpop = true,
+    this.emailCodeResendCooldown = defaultEmailCodeResendCooldown,
+    this.passkeyRpId,
+  }) : productApi = api,
+       issuer = issuer ?? api,
+       isIssuerKnown = issuer != null;
+
+  const LoginFlowConfig._({
+    required this.issuer,
+    required this.productApi,
+    required this.isIssuerKnown,
+    required this.clientId,
+    required this.scopes,
+    required this.apis,
+    required this.redirectUri,
+    required this.postLogoutRedirectUri,
+    required this.uiLocales,
+    required this.clockSkew,
+    required this.requestTimeout,
+    required this.enableDpop,
+    required this.emailCodeResendCooldown,
+    required this.passkeyRpId,
   });
 
   /// Reads a [LoginFlowConfig] from its JSON form ([toJson]).
   factory LoginFlowConfig.fromJson(Map<String, Object?> json) {
     final redirect = json.optionalString('redirect_uri');
     final postLogout = json.optionalString('post_logout_redirect_uri');
-    return LoginFlowConfig(
-      issuer: Uri.parse(json.requireString('issuer')),
+    final productApi = json.optionalString('product_api');
+    final issuer = json.optionalString('issuer');
+    if (issuer == null && productApi == null) {
+      throw const FormatException('issuer or product_api is required');
+    }
+    return LoginFlowConfig._(
+      issuer: Uri.parse(issuer ?? productApi!),
+      productApi: productApi == null ? null : Uri.parse(productApi),
+      isIssuerKnown: issuer != null,
       clientId: json.requireString('client_id'),
       scopes: json.stringList('scopes'),
       apis: json.stringList('apis'),
@@ -51,8 +107,21 @@ class LoginFlowConfig {
   /// The [emailCodeResendCooldown] of a configuration that sets none.
   static const Duration defaultEmailCodeResendCooldown = Duration(seconds: 60);
 
-  /// The issuer identifier, e.g. `LoginFlowEnvironment.production.issuer`.
+  /// The issuer identifier, e.g. `LoginFlowEnvironment.production.issuer`. It
+  /// names the stored session; when [isIssuerKnown] is `false` it is
+  /// [productApi], and the `iss` of the tokens comes from discovery.
   final Uri issuer;
+
+  /// The product's API every request goes to
+  /// ([LoginFlowConfig.throughApi]), `null` for a direct configuration.
+  final Uri? productApi;
+
+  /// Whether [issuer] is LoginFlow's identifier, to be compared with the
+  /// discovery document's.
+  final bool isIssuerKnown;
+
+  /// The address the library calls: [productApi], or [issuer] directly.
+  Uri get server => productApi ?? issuer;
 
   /// The client identifier registered for this app.
   final String clientId;
@@ -133,6 +202,22 @@ class LoginFlowConfig {
         ),
       );
     }
+    final api = productApi;
+    if (api != null && !(api.isValidIssuer && api.isRootOfHost)) {
+      return Err(
+        const ConfigurationInvalid(
+          description:
+              'the product API must be https, without path, query or fragment',
+        ),
+      );
+    }
+    if (api != null && isIssuerKnown && api.origin == issuer.origin) {
+      return Err(
+        const ConfigurationInvalid(
+          description: 'the product API is not the issuer: apps never call it',
+        ),
+      );
+    }
     if (emailCodeResendCooldown <= Duration.zero) {
       return Err(
         const ConfigurationInvalid(
@@ -182,8 +267,10 @@ class LoginFlowConfig {
     bool? enableDpop,
     Duration? emailCodeResendCooldown,
     String? passkeyRpId,
-  }) => LoginFlowConfig(
+  }) => LoginFlowConfig._(
     issuer: issuer ?? this.issuer,
+    productApi: productApi,
+    isIssuerKnown: issuer != null || isIssuerKnown,
     clientId: clientId ?? this.clientId,
     scopes: scopes ?? this.scopes,
     apis: apis ?? this.apis,
@@ -200,7 +287,8 @@ class LoginFlowConfig {
 
   /// The JSON form of this [LoginFlowConfig], read back by [LoginFlowConfig.fromJson].
   Map<String, Object?> toJson() => <String, Object?>{
-    'issuer': issuer.toString(),
+    'issuer': ?(isIssuerKnown ? issuer.toString() : null),
+    'product_api': ?productApi?.toString(),
     'client_id': clientId,
     'scopes': scopes,
     'apis': apis,
@@ -219,6 +307,8 @@ class LoginFlowConfig {
       identical(this, other) ||
       other is LoginFlowConfig &&
           issuer == other.issuer &&
+          productApi == other.productApi &&
+          isIssuerKnown == other.isIssuerKnown &&
           clientId == other.clientId &&
           scopes.hasSameValues(other.scopes) &&
           apis.hasSameValues(other.apis) &&
@@ -234,6 +324,8 @@ class LoginFlowConfig {
   @override
   int get hashCode => Object.hash(
     issuer,
+    productApi,
+    isIssuerKnown,
     clientId,
     scopes.valuesHash,
     apis.valuesHash,
